@@ -1,0 +1,159 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: rgb(20, 20, 20);
+    position: relative;
+}
+
+/* Pozadinski video */
+#myVideo {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+
+.navigationbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    background-color: whitesmoke;
+    padding-top: 20px;
+}
+
+.navigationbar a {
+    text-decoration: none;
+    color: rgb(40, 40, 40);
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.navigationbar a:hover {
+    color: rgb(0, 110, 255);
+    transform: scale(1.1);
+}
+
+
+body > div {
+    background: rgba(255, 255, 255, 0.85);
+    margin: 50px auto;
+    padding: 25px;
+    width: 50%;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+ /* hvala kolegi Zaimu i Abdulahu */
+} 
+
+body div img {
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Kontakt forma */
+.contact-box {
+    width: 50%;
+    margin: 50px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.35);
+    backdrop-filter: blur(3px);
+}
+
+.contact-box h2 {
+    margin-bottom: 20px;
+    color: rgb(30, 30, 30);
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 10px;
+    border: solid 1px #cccccc;
+    font-size: 16px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: rgb(0, 110, 255);
+    box-shadow: 0 0 5px rgba(0, 110, 255, 0.7);
+}
+
+/* Dugme */
+button {
+    background-color: rgb(0, 110, 255);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: rgb(0, 90, 210);
+    transform: scale(1.05);
+}
+
+
+footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 20px;
+}
+
+.footer a {
+    margin: 0 15px;
+    color: black;
+    font-size: 28px;
+    transition: 0.3s ease;
+    text-decoration: none;
+
+}
+
+.footer a:hover {
+    color: rgb(0, 110, 255);
+    transform: scale(1.2);
+}
+
+
+@media (max-width: 900px) {
+    body > div, .contact-box {
+        width: 80%;
+    }
+}
+
+@media (max-width: 600px) {
+    body > div, .contact-box {
+        width: 90%;
+    }
+    
+    .navigationbar {
+        flex-wrap: wrap;
+        gap: 15px;
+        height: auto;
+        padding-bottom: 10px;
+    }
+}
+

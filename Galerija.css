@@ -1,0 +1,98 @@
+footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 20px;
+    position: absolute;
+    bottom: 0px;
+    width: 100%;
+    
+}
+
+.footer a {
+    margin: 0 15px;
+    color: black;
+    font-size: 28px;
+    transition: 0.3s ease;
+    text-decoration: none;
+    
+    
+
+}
+
+.footer a:hover {
+    color: rgb(0, 110, 255);
+    transform: scale(1.2);
+    text-decoration: none;
+
+    
+}
+#myVideo {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+.navigationbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    background-color: whitesmoke;
+    padding-top: 20px;
+}
+
+.navigationbar a {
+    text-decoration: none;
+    color: rgb(40, 40, 40);
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.navigationbar a:hover {
+    color: rgb(0, 110, 255);
+    transform: scale(1.1);
+}
+img {
+    height: 400px;
+}
+#demo {
+    text-align: center;
+    width: 50%;          
+    margin: 0 auto;      
+}
+.carousel-item img {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: auto;
+    max-width: 100%;
+    max-height: 600px; 
+    object-fit: cover;  
+}
+
+.carousel-control-next-icon{
+    background-color: rgb(27, 27, 28);   
+    width: 50px;              
+    height: 50px;             
+    background-size: 70%;   
+}
+.carousel-control-prev-icon{
+    background-color: rgb(27, 27, 28);   
+    width: 50px;              
+    height: 50px;             
+    background-size: 70%;   
+}
+.carousel-item p {
+    visibility: hidden;
+    font-size: large;
+    padding-top: 10px;
+}
+.carousel-item:hover p{
+    visibility: visible;
+}
+header {
+    margin-bottom: 60px;
+}

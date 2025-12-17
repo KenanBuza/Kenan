@@ -1,0 +1,84 @@
+#myVideo {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+img {
+   height: 90px;
+    width: 580px;   
+    margin-bottom: 10px;
+    display: block;
+}
+.container {
+    display: flex;
+    gap: 10px;                             
+    position: relative;                    
+    z-index: 1;
+    padding: 20px; 
+    
+ 
+}
+.row {
+    border: 2px solid white;   
+    padding: 10px;            
+    border-radius: 20px;      
+    background-color: rgba(144, 238, 144, 0.3);
+    margin-bottom: 30px;  
+    gap: 4px;
+    font-size: medium;
+    max-width: 600px;
+    
+}
+.navigationbar {
+   display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    background-color: whitesmoke;
+    padding-top: 20px;
+}
+
+.navigationbar a {
+    text-decoration: none;
+    color: rgb(40, 40, 40);
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.navigationbar a:hover {
+    color: rgb(0, 110, 255);
+    transform: scale(1.1);
+}
+
+.navigationbar{
+flex-wrap: wrap;
+        gap: 15px;
+        height: auto;
+        padding-bottom: 10px;
+}
+footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 20px;
+}
+
+.footer a {
+    margin: 0 15px;
+    color: black;
+    font-size: 28px;
+    transition: 0.3s ease;
+    text-decoration: none;
+
+}
+
+.footer a:hover {
+    color: rgb(0, 110, 255);
+    transform: scale(1.2);
+}
+.column{
+    margin-left: 250px;
+}

@@ -1,0 +1,71 @@
+footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 20px;
+}
+
+.footer a {
+    margin: 0 15px;
+    color: black;
+    font-size: 28px;
+    transition: 0.3s ease;
+    text-decoration: none;
+
+}
+
+.footer a:hover {
+    color: rgb(0, 110, 255);
+    transform: scale(1.2);
+}
+#myVideo {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+.navigationbar {
+   display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    background-color: whitesmoke;
+    padding-top: 20px;
+    
+}
+
+.navigationbar a {
+    text-decoration: none;
+    color: rgb(40, 40, 40);
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.navigationbar a:hover {
+    color: rgb(0, 110, 255);
+    transform: scale(1.1);
+}
+.content { /*Hvala kolega Saša i chatgpt */
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+header {
+    margin-bottom: 60px;
+}
+html, body {
+    margin: 0;
+    padding: 0;
+}
+img{
+    margin-right: 230px;
+   
+}
+
