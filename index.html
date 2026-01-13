@@ -3,83 +3,193 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Glavna stranica</title>
-    <link rel="icon" type="image/jpg" href="profilna.jpg">
-    <!-- Favicon preko Bro Codea-->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-     <link rel="stylesheet" type="text/css" href="index.css">
-     
-</head> 
+    <title>XO Projekt</title>
+    <style>
+        .tabla {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            gap: 5px;
+            margin: 20px auto;
+            width: 310px;
+        }
+        .kvadrat {
+            width: 100px;
+            height: 100px;
+            border: 2px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            cursor: pointer;
+            background-color: #f8f9fa;
+        }
+        .kvadrat:hover {
+            background-color: #d1e7ff;
+        }
+        body {
+            text-align: center;
+            font-family: sans-serif;
+            padding-top: 50px;
+            transition: 0.3s; 
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        
+        .nestajanje {
+            transition: opacity 0.5s ease;
+            opacity: 0;
+        }
 
+        /* Dark mode, cysecor & chat*/
+        body.dark-mode {
+            background-color: #1a1a1a;
+            color: white;
+        }
+        body.dark-mode .kvadrat {
+            background-color: #333;
+            border-color: #555;
+            color: white;
+        }
+        body.dark-mode .kvadrat:hover {
+            background-color: #444;
+        }
+    </style>
+</head>
+<body>
 
-<!--W3 schools, HTML nav bar-->
-<header class="navigationbar" style="font-size:25px; text-align: center; font-size:25px; background-color: whitesmoke; height: 80px;">
-  <a href="/">Home</a>
-  <a href="Projekat.html">Projekti</a>
-  <a href="Galerija.html">Galerija</a>
-  <a href="Blog.html">Blog</a>
-  <a href="Zanimanja.html">Zanimanja</a>
-</header>
-<body class="body">   
-    <video id="myVideo" autoplay loop muted>
-   <source src="Abstract White Background 4K - Motion Graphics Background Loop - White Video Loop - Free Stock Footage 4K (1080p, h264).mp4" type="video/mp4"> 
-    </video>
-
-    <div>
-        <img src="profilna.jpg" alt="Profilna slika" height="240px">
-        <h3>Zdravo, dobrodošli!</h3>
-        <p style="font-size: 20px;">Moje ime je Kenan, student sam Informacionih tehnologija na Prirodno-matematičkom fakultetu u Sarajevu.</p>
-        <h3>Interesovanja:</h3>
-        <ul>
-            <li style="font-size: 20px;">Cyber security</li>
-            <li style="font-size: 20px;">Web programiranje</li>
-            <li style="font-size: 20px;">Programiranje</li>
-            <li style="font-size: 20px;">Debuggiranje</li>
-        </ul>
-        <a href="CV/Kenan Buza_CV_2024.pdf">Preuzmi PDF ovdje</a>
+    <div id="pocetni-ekran">
+        <h1>Dobrodošli u XO</h1>
+        <h3>Svaki igrač može napraviti najviše 3 poteza.</h3>
+        <h3>Svaki četvrti potez briše prvi!</h3>
+        <button onclick="zapocni()">Započni igru</button>
     </div>
-    <div class="contact-box">
-    <h2>Kontaktiraj me</h2>
-    <form>
-        <div class="form-group">
-            <label for="name">Ime i prezime:</label>
-            <input type="text" id="name" name="name" placeholder="Unesi ime i prezime" required>
+
+    <div id="igra" style="display: none;">
+        <h2 id="poruka">Na redu je igrač: X</h2>
+        
+        <div id="rezultat" style="font-size: 20px; margin-bottom: 10px; font-weight: bold;">
+            X: 0 | O: 0
         </div>
 
-        <div class="form-group">
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" placeholder="Unesi email" required>
+        <div id="vrijeme" style="font-size: 18px; margin-bottom: 10px; color: #555;">
+            Vrijeme runde: 0s
         </div>
 
-        <div class="form-group">
-            <label for="message">Poruka:</label>
-            <textarea id="message" name="message" rows="5" placeholder="Unesi poruku" required></textarea>
+        <div class="tabla">
+            <div class="kvadrat" onclick="klik(0)"></div>
+            <div class="kvadrat" onclick="klik(1)"></div>
+            <div class="kvadrat" onclick="klik(2)"></div>
+            <div class="kvadrat" onclick="klik(3)"></div>
+            <div class="kvadrat" onclick="klik(4)"></div>
+            <div class="kvadrat" onclick="klik(5)"></div>
+            <div class="kvadrat" onclick="klik(6)"></div>
+            <div class="kvadrat" onclick="klik(7)"></div>
+            <div class="kvadrat" onclick="klik(8)"></div>
         </div>
 
-        <button type="submit">Pošalji</button>
-    </form>
-</div>
+        <br>
+        <button onclick="novaRunda()">Nova runda</button>
+        <button onclick="promijeniMod()">Dark mode</button>
+        <button onclick="potpuniReset()" style="background-color: #ffcccc;">Resetuj sve</button>
+    </div>
 
-    
+    <script>
+        let igrac = "X";
+        let polja = ["", "", "", "", "", "", "", "", ""];
+        let poteziX = [];
+        let poteziO = [];
+        let bodoviX = 0;
+        let bodoviO = 0;
+        let kraj = false;
+        let sekunde = 0;
+        let tajmerInterval;
 
-    
-    <!--Ikone sa W3 shools-->
-    <footer>
-        <div class="footer">
-            <a href="https://www.facebook.com/kenankenan95" target="_blank">
-                <i class="fa fa-facebook"></i>
-            </a>
-            <a href="https://www.instagram.com/kenoftheuchiha/" target="_blank">
-                <i class="fa fa-instagram"></i>
-            </a>
-            <a href="https://ba.linkedin.com/in/kenan-buza-417668203" target="_blank">
-                <i class="fa fa-linkedin"></i>
-            </a>
-            <a href="mailto:kenanbuza@ymail.com">
-                <i class="fa fa-envelope"></i>
-            </a>
-            <strong>&copy; 2025</strong>
-        </div>
-    </footer>
+        function zapocni() {
+            document.getElementById("pocetni-ekran").style.display = "none";
+            document.getElementById("igra").style.display = "block";
+            pokreniTajmer(); 
+        }
+
+        function klik(indeks) {
+            if (polja[indeks] !== "" || kraj == true) return;
+
+            polja[indeks] = igrac;
+            let el = document.getElementsByClassName("kvadrat")[indeks];
+            el.innerText = igrac;
+
+            let trenutniPotezi = (igrac === "X") ? poteziX : poteziO;
+            trenutniPotezi.push(indeks);
+
+            if (trenutniPotezi.length > 3) {
+                let zaBrisanjeIdx = trenutniPotezi.shift();
+                let kvadratZaBrisanje = document.getElementsByClassName("kvadrat")[zaBrisanjeIdx];
+                
+                kvadratZaBrisanje.classList.add("nestajanje"); 
+                
+                setTimeout(() => {
+                    polja[zaBrisanjeIdx] = "";
+                    kvadratZaBrisanje.innerText = "";
+                    kvadratZaBrisanje.classList.remove("nestajanje"); 
+                }, 500); 
+            }
+
+            // Provjera pobjede
+            if (
+                (polja[0] == igrac && polja[1] == igrac && polja[2] == igrac) ||
+                (polja[3] == igrac && polja[4] == igrac && polja[5] == igrac) ||
+                (polja[6] == igrac && polja[7] == igrac && polja[8] == igrac) ||
+                (polja[0] == igrac && polja[3] == igrac && polja[6] == igrac) ||
+                (polja[1] == igrac && polja[4] == igrac && polja[7] == igrac) ||
+                (polja[2] == igrac && polja[5] == igrac && polja[8] == igrac) ||
+                (polja[0] == igrac && polja[4] == igrac && polja[8] == igrac) ||
+                (polja[2] == igrac && polja[4] == igrac && polja[6] == igrac)
+            ) {
+                document.getElementById("poruka").innerText = "Pobjeda! Bravo za " + igrac;
+                if (igrac == "X") { bodoviX++; } else { bodoviO++; }
+                document.getElementById("rezultat").innerText = "X: " + bodoviX + " | O: " + bodoviO;
+                kraj = true;
+                return;
+            }
+
+            igrac = (igrac === "X") ? "O" : "X";
+            document.getElementById("poruka").innerText = "Na redu je: " + igrac;
+        }
+
+        function novaRunda() {
+            polja = ["", "", "", "", "", "", "", "", ""];
+            poteziX = [];
+            poteziO = [];
+            kraj = false;
+            igrac = "X";
+            document.getElementById("poruka").innerText = "Na redu je: X";
+            let kvadrati = document.getElementsByClassName("kvadrat");
+            for (let i = 0; i < 9; i++) kvadrati[i].innerText = "";
+            pokreniTajmer(); 
+        }
+
+        function potpuniReset() {
+            location.reload(); 
+        }
+
+        function pokreniTajmer() {
+            sekunde = 0;
+            document.getElementById("vrijeme").innerText = "Vrijeme runde: 0s";
+            clearInterval(tajmerInterval);
+            tajmerInterval = setInterval(() => {
+                if (!kraj) {
+                    sekunde++;
+                    document.getElementById("vrijeme").innerText = "Vrijeme runde: " + sekunde + "s";
+                }
+            }, 1000);
+        }
+
+        function promijeniMod() {
+            document.body.classList.toggle("dark-mode");
+        }
+    </script>
 </body>
 </html>
